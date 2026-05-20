@@ -1,0 +1,270 @@
+Проект: ReactIveBank AI
+
+Идея проекта:
+Современный AI-powered neobank + crypto ecosystem с мобильным приложением на React Native и backend на Quarkus microservices architecture.
+
+Платформа должна совмещать:
+- digital banking
+- crypto wallet
+- AI financial assistant
+- realtime transactions
+- analytics
+- notifications
+- event-driven architecture
+
+Основная цель:
+Создать production-like fintech платформу с современным cloud-native стеком.
+
+========================================
+ФУНКЦИОНАЛ
+========================================
+
+1. Authentication & Security
+- JWT authentication
+- Refresh tokens
+- Biometric auth
+- Role-based access
+- Device sessions
+- Secure token storage
+
+2. Banking System
+- User accounts
+- Balances
+- Transactions
+- Transfers
+- Transaction history
+- Virtual cards
+- QR payments simulation
+
+3. Crypto System
+- BTC/ETH/USDT wallets
+- Realtime crypto prices
+- Portfolio tracking
+- Market analytics
+- Crypto watchlists
+
+4. AI Financial Assistant
+- Spending analysis
+- Budget recommendations
+- Subscription detection
+- AI insights
+- Financial health score
+- Fraud/suspicious activity detection
+- AI chat assistant
+
+5. Notifications
+- Push notifications
+- Email alerts
+- Suspicious login alerts
+- Transaction alerts
+- Crypto price alerts
+
+6. Analytics
+- Spending charts
+- Monthly reports
+- AI-generated summaries
+- User financial statistics
+
+7. Realtime Features
+- WebSocket updates
+- Live crypto prices
+- Instant transaction feed
+- Live notifications
+
+========================================
+ТЕХНОЛОГИИ
+========================================
+
+Frontend:
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- Zustand
+- React Query
+- Axios
+- React Native Reanimated
+- React Native SVG
+- Secure Store
+
+Backend:
+- Quarkus
+- Java 21
+- RESTEasy Reactive
+- Hibernate ORM Panache
+- SmallRye JWT
+- WebSockets
+- Reactive Messaging Kafka
+- Mutiny
+
+Infrastructure:
+- MySQL
+- Redis
+- RabbitMQ
+- Docker
+- Docker Compose
+- Kubernetes (Minikube)
+
+AI:
+- Gemini API
+- AI transaction analysis
+- AI financial summaries
+- AI recommendations
+
+Testing:
+- JUnit 5
+- Mockito
+- Testcontainers
+
+DevOps:
+- GitHub Actions
+- CI/CD
+- Swagger/OpenAPI
+- Logging
+- Monitoring(Prometheus & Grafana)
+
+========================================
+АРХИТЕКТУРА ПРОЕКТА
+========================================
+
+BankProject/
+│
+├── frontend/
+│   │
+│   ├── app/
+│   │   ├── (auth)/
+│   │   ├── (tabs)/
+│   │   ├── transactions/
+│   │   ├── crypto/
+│   │   └── ai/
+│   │
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── services/
+│   │   ├── store/
+│   │   ├── hooks/
+│   │   ├── types/
+│   │   ├── constants/
+│   │   ├── utils/
+│   │   └── theme/
+│   │
+│   ├── assets/
+│   ├── package.json
+│   └── tsconfig.json
+│
+├── backend/
+│   │
+│   ├── services/
+│   │   │
+│   │   ├── api-gateway/
+│   │   ├── auth-service/
+│   │   ├── banking-service/
+│   │   ├── crypto-service/
+│   │   ├── ai-service/
+│   │   ├── notification-service/
+│   │   ├── analytics-service/
+│   │   └── websocket-service/
+│   │
+│   ├── shared/
+│   │   ├── common-dto/
+│   │   ├── common-events/
+│   │   ├── common-security/
+│   │   └── common-utils/
+│   │
+│   ├── infrastructure/
+│   │   ├── postgres/
+│   │   ├── redis/
+│   │   ├── kafka/
+│   │   └── monitoring/
+│   │
+│   ├── docker-compose.yml
+│   └── pom.xml
+│
+├── docs/
+│   ├── architecture/
+│   ├── diagrams/
+│   └── api/
+│
+├── README.md
+└── .gitignore
+
+========================================
+МИКРОСЕРВИСЫ
+========================================
+
+1. api-gateway
+- Routing
+- JWT validation
+- Rate limiting
+- API aggregation
+
+2. auth-service
+- Login/register
+- JWT tokens
+- Refresh tokens
+- User sessions
+
+3. banking-service
+- Accounts
+- Transactions
+- Balances
+- Transfers
+
+4. crypto-service
+- Crypto prices
+- Portfolio management
+- Market streams
+- WebSocket price updates
+
+5. ai-service
+- OpenAI integration
+- Spending analysis
+- AI summaries
+- Fraud detection
+
+6. notification-service
+- Push notifications
+- Email notifications
+- Kafka consumers
+
+7. analytics-service
+- Statistics
+- Financial reports
+- User analytics
+
+8. websocket-service
+- Live updates
+- Realtime transactions
+- Notification streams
+
+
+========================================
+ROADMAP
+========================================
+
+Stage 1:
+- Auth
+- Accounts
+- Transactions
+- Basic UI
+
+Stage 2:
+- Crypto module
+- AI assistant
+- Charts
+
+Stage 3:
+- RabbitMQ integration
+- WebSockets
+- Notifications
+
+Stage 4:
+- Docker Compose
+- Redis
+- Monitoring
+
+Stage 5:
+- Kubernetes
+- Observability
+- Scaling
