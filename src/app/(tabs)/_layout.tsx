@@ -87,4 +87,3 @@ const styles = StyleSheet.create({
     backgroundColor: palette.cyan,
   },
 });
-//npx expo start -c
