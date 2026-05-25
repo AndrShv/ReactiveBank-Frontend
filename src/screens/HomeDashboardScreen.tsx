@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BalanceCard } from '@/src/components/fintech/BalanceCard';
@@ -13,10 +13,15 @@ import { SectionHeader } from '@/src/components/fintech/SectionHeader';
 import { TransactionCard } from '@/src/components/fintech/TransactionCard';
 import { insights, recentTransactions } from '@/src/constants/finance-data';
 import { useFinanceDashboard } from '@/src/hooks/use-finance-dashboard';
+import { pushRoute } from '@/src/services/navigation';
+import { useAuthStore } from '@/src/store/auth-store';
 import { palette, radii, shadow, spacing } from '@/src/theme/tokens';
 
 export function HomeDashboardScreen() {
   const { data: assets = [] } = useFinanceDashboard();
+  const user = useAuthStore((state) => state.user);
+  const token = useAuthStore((state) => state.token);
+  const greeting = user?.name ? `Good evening, ${user.name}` : 'Good evening';
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -30,13 +35,13 @@ export function HomeDashboardScreen() {
         bounces>
         <View style={styles.header}>
           <View>
-            <Text style={styles.greeting}>Good evening, Andrii</Text>
-            <Text style={styles.subtitle}>Your AI neobank is outperforming plan.</Text>
+            <Text style={styles.greeting}>{greeting}</Text>
+            <Text style={styles.subtitle}>{token ? 'Your profile is connected to localhost:8082.' : 'Sign in to connect your banking profile.'}</Text>
           </View>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>A</Text>
-            <View style={styles.onlineDot} />
-          </View>
+          <Pressable onPress={() => pushRoute(token ? '/account' : '/login')} style={styles.avatar}>
+            <Ionicons name="person-circle" size={34} color={token ? palette.cyan : palette.textMuted} />
+            <View style={[styles.onlineDot, token ? styles.onlineDotActive : styles.onlineDotInactive]} />
+          </Pressable>
         </View>
 
         <BalanceCard />
@@ -182,7 +187,12 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     borderWidth: 2,
     borderColor: palette.card,
+  },
+  onlineDotActive: {
     backgroundColor: palette.green,
+  },
+  onlineDotInactive: {
+    backgroundColor: palette.textMuted,
   },
   actionsWrap: {
     marginTop: spacing.lg,
